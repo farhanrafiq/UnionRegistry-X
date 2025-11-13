@@ -43,6 +43,7 @@ export interface IStorage {
   getEmploymentsByDealerId(dealerId: string): Promise<EmploymentRecord[]>;
   getEmploymentsByPersonId(personId: string): Promise<EmploymentRecord[]>;
   getActiveEmploymentByPersonId(personId: string): Promise<EmploymentRecord | undefined>;
+  getEmploymentById(employmentId: string): Promise<EmploymentRecord | undefined>;
   getEmployeesWithDetailsByDealerId(dealerId: string): Promise<any[]>;
   getAllEmployeesWithDetails(): Promise<any[]>;
   endEmployment(employmentId: string, separationData: {
@@ -93,6 +94,12 @@ export interface IStorage {
 
 export class DatabaseStorage implements IStorage {
   async createDealer(dealer: InsertDealer): Promise<Dealer> {
+    // Check if dealer with same legal name already exists
+    const [existing] = await db.select().from(dealers).where(eq(dealers.legalName, dealer.legalName));
+    if (existing) {
+      throw new Error("A dealer with this legal name already exists");
+    }
+    
     const [created] = await db.insert(dealers).values(dealer).returning();
     return created;
   }
@@ -178,6 +185,14 @@ export class DatabaseStorage implements IStorage {
         eq(employmentRecords.personId, personId),
         eq(employmentRecords.currentStatus, "ACTIVE")
       ));
+    return employment;
+  }
+
+  async getEmploymentById(employmentId: string): Promise<EmploymentRecord | undefined> {
+    const [employment] = await db
+      .select()
+      .from(employmentRecords)
+      .where(eq(employmentRecords.id, employmentId));
     return employment;
   }
 

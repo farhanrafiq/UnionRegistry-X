@@ -15,7 +15,7 @@ export const transferStatusEnum = pgEnum("transfer_status", ["PENDING", "APPROVE
 // Tables
 export const dealers = pgTable("dealers", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  legalName: text("legal_name").notNull(),
+  legalName: text("legal_name").notNull().unique(),
   outletName: text("outlet_name").notNull(),
   location: text("location").notNull(),
   status: dealerStatusEnum("status").default("ACTIVE").notNull(),

@@ -22,6 +22,9 @@ import {
   resetDealerPassword
 } from "./auth";
 import { initializeDatabase } from "./init-db";
+import { db } from "./db";
+import { dealerProfiles } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 function getActorFromHeaders(req: any): string {
   const actor = req.headers["x-actor"];
@@ -57,11 +60,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const result = await verifyAdminPassword(password);
       
       if (result.success) {
-        res.json({
-          success: true,
-          totpEnabled: result.totpEnabled,
-          qrCode: result.qrCode,
-        });
+        res.json({ success: true });
       } else {
         res.status(401).json({ message: "Invalid password" });
       }
@@ -93,8 +92,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       if (result.success) {
         res.json({ 
-          success: true, 
-          qrCode: result.qrCode,
+          success: true,
           message: "Dealer profile created successfully" 
         });
       } else {
@@ -115,8 +113,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json({
           success: true,
           dealerId: result.dealerId,
-          totpEnabled: result.totpEnabled,
-          qrCode: result.qrCode,
           temporaryPassword: result.temporaryPassword,
         });
       } else {
@@ -283,11 +279,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const activeEmployment = await storage.getActiveEmploymentByPersonId(person.id);
         if (activeEmployment && activeEmployment.dealerId !== validatedData.dealerId) {
           const dealer = await storage.getDealerById(activeEmployment.dealerId);
+          const [dealerProfile] = await db.select().from(dealerProfiles).where(eq(dealerProfiles.dealerId, activeEmployment.dealerId));
+          
           return res.status(409).json({
             code: "EMPLOYEE_ACTIVE_ELSEWHERE",
-            message: "Employee is already active with another dealer",
-            dealerName: dealer?.outletName || "Unknown",
-            since: activeEmployment.dateOfJoining,
+            message: `Employee with Aadhaar ${validatedData.aadhaar} already exists and is currently employed at ${dealer?.outletName || "Unknown"} (${dealer?.location || "Location unknown"}) since ${activeEmployment.dateOfJoining.toLocaleDateString()}`,
+            currentEmployer: {
+              name: dealer?.outletName || "Unknown",
+              legalName: dealer?.legalName || "Unknown",
+              location: dealer?.location || "Unknown",
+              contactEmail: dealerProfile?.email || "Not available",
+              contactMobile: dealerProfile?.mobile || "Not available",
+              employedSince: activeEmployment.dateOfJoining,
+            },
           });
         }
       } else {
@@ -356,8 +360,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const actor = getActorFromHeaders(req);
       const validatedData = endEmploymentSchema.parse(req.body);
       
+      // Get the employment record to check hiring date
+      const employment = await storage.getEmploymentById(req.params.id);
+      
+      if (!employment) {
+        return res.status(404).json({ message: "Employment record not found" });
+      }
+      
+      // Validate termination date is after hiring date
+      const terminationDate = new Date(validatedData.separationDate);
+      const hiringDate = new Date(employment.dateOfJoining);
+      
+      if (terminationDate < hiringDate) {
+        return res.status(400).json({ 
+          message: `Termination date (${terminationDate.toLocaleDateString()}) cannot be before hiring date (${hiringDate.toLocaleDateString()})`,
+          hiringDate: hiringDate.toISOString(),
+          terminationDate: terminationDate.toISOString()
+        });
+      }
+      
       await storage.endEmployment(req.params.id, {
-        separationDate: new Date(validatedData.separationDate),
+        separationDate: terminationDate,
         separationType: validatedData.separationType,
         remarks: validatedData.remarks,
         recordedByLabel: actor,

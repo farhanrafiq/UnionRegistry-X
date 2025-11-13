@@ -1,0 +1,1479 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Union Registry - Kashmir Valley Tank Owners & Petroleum Dealers Association</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E40AF',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        neutral: '#64748B'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .oil-blob { 
+            filter: blur(2px);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+        .metaball-container {
+            filter: contrast(20) blur(1px);
+        }
+        .count-up {
+            transition: all 0.5s ease-out;
+        }
+        .timeline-scroll {
+            scroll-snap-type: x mandatory;
+        }
+        .timeline-item {
+            scroll-snap-align: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-inter">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i data-lucide="fuel" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-slate-900">Union Registry</h1>
+                        <p class="text-xs text-slate-500">Kashmir Valley Tank Owners</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="text-slate-600 hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="text-slate-600 hover:text-primary transition-colors">About</a>
+                    <a href="#services" class="text-slate-600 hover:text-primary transition-colors">Services</a>
+                    <a href="#leadership" class="text-slate-600 hover:text-primary transition-colors">Leadership</a>
+                </div>
+
+                <div class="flex items-center space-x-3">
+                    <div id="role-display" class="hidden">
+                        <span class="text-sm font-medium text-slate-600">Role: </span>
+                        <span id="current-role" class="text-sm font-semibold text-primary"></span>
+                        <button id="switch-role" class="ml-2 text-xs text-slate-500 hover:text-slate-700">Switch</button>
+                    </div>
+                    <button id="choose-role-btn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        Choose Role
+                    </button>
+                    <button id="dashboard-btn" class="hidden bg-secondary text-white px-4 py-2 rounded-lg hover:bg-amber-600 transition-colors">
+                        Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="app-container">
+        
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page-content">
+            <!-- Hero Section with Canvas Animation -->
+            <section class="relative bg-gradient-to-br from-primary to-blue-900 text-white overflow-hidden">
+                <canvas id="oil-canvas" class="absolute inset-0 w-full h-full opacity-30"></canvas>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+                    <div class="text-center">
+                        <h1 class="text-4xl lg:text-6xl font-bold mb-4">
+                            Kashmir Valley Tank Owners & <br>
+                            <span class="text-secondary">Petroleum Dealers Association</span>
+                        </h1>
+                        <p class="text-xl lg:text-2xl mb-6 text-blue-100">
+                            Fueling Unity, Protecting Interests, Driving Progress
+                        </p>
+                        <p class="text-lg mb-8 text-blue-200">
+                            Since 1995. The united voice of Kashmir's petroleum trade.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="role-selector bg-secondary text-white px-8 py-4 rounded-lg font-semibold hover:bg-amber-600 transition-colors" data-role="ADMIN">
+                                <i data-lucide="shield-check" class="w-5 h-5 inline mr-2"></i>
+                                Admin Portal
+                            </button>
+                            <button class="role-selector bg-accent text-white px-8 py-4 rounded-lg font-semibold hover:bg-emerald-600 transition-colors" data-role="DEALER">
+                                <i data-lucide="store" class="w-5 h-5 inline mr-2"></i>
+                                Dealer Portal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission Section -->
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold mb-6 text-slate-900">Our Mission</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        We are the collective voice of petroleum dealers and tank owners across the Kashmir Valley. 
+                        We protect dealer rights, promote fair trade, and ensure that this industry stays strong, 
+                        local, and ready for the future.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Stats Strip -->
+            <section class="py-12 bg-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6" id="stats-strip">
+                        <div class="text-center">
+                            <div class="text-3xl lg:text-4xl font-bold text-primary count-up" data-target="45">0</div>
+                            <div class="text-sm font-medium text-slate-600 mt-1">Active Dealers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl lg:text-4xl font-bold text-accent count-up" data-target="1200">0</div>
+                            <div class="text-sm font-medium text-slate-600 mt-1">Active Employees</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl lg:text-4xl font-bold text-secondary count-up" data-target="850">0</div>
+                            <div class="text-sm font-medium text-slate-600 mt-1">Active Clients</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl lg:text-4xl font-bold text-neutral count-up" data-target="28">0</div>
+                            <div class="text-sm font-medium text-slate-600 mt-1">Years of Service</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Search -->
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Quick Search</h2>
+                    <div class="bg-slate-50 rounded-xl p-6">
+                        <div class="flex border-b border-slate-200 mb-6">
+                            <button class="search-tab px-4 py-2 font-medium border-b-2 border-primary text-primary" data-tab="employee">
+                                <i data-lucide="users" class="w-4 h-4 inline mr-2"></i>
+                                Employee Search
+                            </button>
+                            <button class="search-tab px-4 py-2 font-medium text-slate-600 hover:text-slate-900" data-tab="client">
+                                <i data-lucide="building" class="w-4 h-4 inline mr-2"></i>
+                                Client Search
+                            </button>
+                        </div>
+                        
+                        <div id="employee-search" class="search-content">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <input type="text" placeholder="Aadhaar Number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <input type="text" placeholder="Name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <input type="text" placeholder="Mobile Number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <button class="mt-4 bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i data-lucide="search" class="w-4 h-4 inline mr-2"></i>
+                                Search Employee
+                            </button>
+                        </div>
+                        
+                        <div id="client-search" class="search-content hidden">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <input type="text" placeholder="PAN Number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <input type="text" placeholder="Vehicle Registration" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <input type="text" placeholder="Client Name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <input type="text" placeholder="Organization Name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <button class="mt-4 bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i data-lucide="search" class="w-4 h-4 inline mr-2"></i>
+                                Search Client
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="py-16 bg-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="user-plus" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Register Members</h3>
+                            <p class="text-slate-600">Add dealers, employees, and clients to the unified registry system with comprehensive tracking.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="search" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Track & Search</h3>
+                            <p class="text-slate-600">Quickly find employment history, client assignments, and vehicle registrations across the valley.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="arrow-right-left" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-3">Manage Transfers</h3>
+                            <p class="text-slate-600">Handle client transfers between dealers with proper approvals and audit trails.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timeline -->
+            <section class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Our Journey</h2>
+                    <div class="overflow-x-auto timeline-scroll">
+                        <div class="flex space-x-8 pb-4" style="width: max-content;">
+                            <div class="timeline-item bg-slate-50 rounded-xl p-6 w-80 flex-shrink-0">
+                                <div class="text-2xl font-bold text-primary mb-2">1995</div>
+                                <h3 class="font-semibold mb-2">Foundation & Vision</h3>
+                                <p class="text-slate-600 text-sm">Founded and vision set by visionary leaders of Kashmir's petroleum trade.</p>
+                            </div>
+                            <div class="timeline-item bg-slate-50 rounded-xl p-6 w-80 flex-shrink-0">
+                                <div class="text-2xl font-bold text-primary mb-2">1995</div>
+                                <h3 class="font-semibold mb-2">Official Registration</h3>
+                                <p class="text-slate-600 text-sm">Official registration with J&K Government and bye-laws framed.</p>
+                            </div>
+                            <div class="timeline-item bg-slate-50 rounded-xl p-6 w-80 flex-shrink-0">
+                                <div class="text-2xl font-bold text-primary mb-2">1996-2005</div>
+                                <h3 class="font-semibold mb-2">Local-Centric Trade</h3>
+                                <p class="text-slate-600 text-sm">Advocacy for local-centric trade and community-focused growth.</p>
+                            </div>
+                            <div class="timeline-item bg-slate-50 rounded-xl p-6 w-80 flex-shrink-0">
+                                <div class="text-2xl font-bold text-primary mb-2">2006-2015</div>
+                                <h3 class="font-semibold mb-2">Expansion Era</h3>
+                                <p class="text-slate-600 text-sm">Membership expansion and stronger protections for the community.</p>
+                            </div>
+                            <div class="timeline-item bg-slate-50 rounded-xl p-6 w-80 flex-shrink-0">
+                                <div class="text-2xl font-bold text-primary mb-2">2016-Present</div>
+                                <h3 class="font-semibold mb-2">Unified Voice</h3>
+                                <p class="text-slate-600 text-sm">Continuing as the united voice of Kashmir's petroleum industry.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leadership -->
+            <section class="py-16 bg-slate-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Leadership</h2>
+                    
+                    <div class="mb-12">
+                        <h3 class="text-xl font-semibold mb-6 text-center">Past Presidents</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                                <h4 class="font-semibold">Haji Ghulam Mohi Ud Din Rafiquee</h4>
+                                <p class="text-sm text-slate-600">Founding President</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                                <h4 class="font-semibold">Haji Abdul Ahad Pandit</h4>
+                                <p class="text-sm text-slate-600">Past President</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-slate-200 rounded-full mx-auto mb-4"></div>
+                                <h4 class="font-semibold">Haji Mushtaq Ahmed Rafiquee</h4>
+                                <p class="text-sm text-slate-600">Past President</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold mb-6 text-center">Current Office Bearers</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="font-semibold">Er. Javed Ahmed Ashai</h4>
+                                <p class="text-sm text-primary font-medium">President</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-secondary rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i data-lucide="clipboard-list" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="font-semibold">Mr. Mohammad Shafi Khanday</h4>
+                                <p class="text-sm text-secondary font-medium">General Secretary</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-accent rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i data-lucide="user-check" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="font-semibold">Mr. Majid Mushtaq Rafiquee</h4>
+                                <p class="text-sm text-accent font-medium">Vice President</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 text-center">
+                                <div class="w-20 h-20 bg-neutral rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i data-lucide="file-text" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="font-semibold">Mr. Mohd Altaf Pandit</h4>
+                                <p class="text-sm text-neutral font-medium">Secretary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Legacy Section -->
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-8">Our Legacy</h2>
+                    <div class="bg-slate-50 rounded-xl p-8">
+                        <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                            Our foundation was laid by Late Haji Ghulam Mohi-ud-din Rafiquee Sahib, unanimously elected lifelong President. 
+                            Official registration and bye-laws were undertaken by Mohammed Shafi Khanday with support from the founding members.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-600">
+                            <div>
+                                <h4 class="font-semibold mb-2">Founding Members:</h4>
+                                <ul class="space-y-1">
+                                    <li>• Haji Abdul Ahad Pandit</li>
+                                    <li>• Haji Mushtaq Ahmad Rafiquee</li>
+                                    <li>• Late Nazir Ahmed Bhat</li>
+                                    <li>• Roshan Lal</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <br>
+                                <ul class="space-y-1">
+                                    <li>• Haji Manzoor Ahmed Rafiquee</li>
+                                    <li>• Ayub Mustafa Bachha</li>
+                                    <li>• Haji Iftikhar Hassan Pandit</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ROLE SELECTION PAGE -->
+        <div id="role-page" class="page-content hidden">
+            <div class="min-h-screen bg-gradient-to-br from-primary to-blue-900 flex items-center justify-center py-12 px-4">
+                <div class="max-w-md w-full">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="fuel" class="w-8 h-8 text-primary"></i>
+                        </div>
+                        <h1 class="text-3xl font-bold text-white mb-2">Choose Your Role</h1>
+                        <p class="text-blue-200">Select your access level to continue</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <button class="role-selector w-full bg-white hover:bg-slate-50 text-slate-900 p-6 rounded-xl transition-colors text-left" data-role="ADMIN">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mr-4">
+                                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-lg">Administrator</h3>
+                                    <p class="text-sm text-slate-600">Full system access and management</p>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button class="role-selector w-full bg-white hover:bg-slate-50 text-slate-900 p-6 rounded-xl transition-colors text-left" data-role="DEALER">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mr-4">
+                                    <i data-lucide="store" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-lg">Dealer</h3>
+                                    <p class="text-sm text-slate-600">Manage your dealership and employees</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <button id="back-to-home" class="text-blue-200 hover:text-white transition-colors">
+                            ← Back to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-dashboard" class="page-content hidden">
+            <div class="flex min-h-screen bg-slate-50">
+                <!-- Sidebar -->
+                <div class="w-64 bg-white shadow-sm border-r border-slate-200">
+                    <div class="p-6 border-b border-slate-200">
+                        <h2 class="font-semibold text-lg text-slate-900">Admin Portal</h2>
+                        <p class="text-sm text-slate-600">System Administration</p>
+                    </div>
+                    <nav class="p-4">
+                        <ul class="space-y-2">
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-lg bg-primary text-white" data-section="admin-overview">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i>Overview</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="admin-dealers">
+                                <i data-lucide="store" class="w-4 h-4 mr-3"></i>Dealers</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="admin-employees">
+                                <i data-lucide="users" class="w-4 h-4 mr-3"></i>Employees</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="admin-clients">
+                                <i data-lucide="building" class="w-4 h-4 mr-3"></i>Clients</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="admin-transfers">
+                                <i data-lucide="arrow-right-left" class="w-4 h-4 mr-3"></i>Transfers</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="admin-audit">
+                                <i data-lucide="file-text" class="w-4 h-4 mr-3"></i>Audit Logs</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="flex-1 overflow-auto">
+                    <!-- Admin Overview -->
+                    <div id="admin-overview" class="dashboard-section p-6">
+                        <div class="mb-6">
+                            <h1 class="text-2xl font-bold text-slate-900 mb-2">System Overview</h1>
+                            <p class="text-slate-600">Monitor and manage the entire union registry</p>
+                        </div>
+                        
+                        <!-- Metrics Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Active Dealers</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">45</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                        <i data-lucide="store" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center">
+                                    <span class="text-sm text-accent font-medium">+2 this month</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Total Employees</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">1,247</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center">
+                                    <span class="text-sm text-accent font-medium">+15 this week</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Active Clients</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">892</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                                        <i data-lucide="building" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center">
+                                    <span class="text-sm text-accent font-medium">+8 today</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Pending Transfers</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">3</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-neutral rounded-lg flex items-center justify-center">
+                                        <i data-lucide="arrow-right-left" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex items-center">
+                                    <span class="text-sm text-red-600 font-medium">Requires attention</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-lg shadow-sm">
+                            <div class="p-6 border-b border-slate-200">
+                                <h3 class="text-lg font-semibold text-slate-900">Recent Activity</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="space-y-4" data-mock="true">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                            <i data-lucide="user-plus" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-slate-900">New employee added</p>
+                                            <p class="text-xs text-slate-600">Mohammad Ali joined Hilal Petroleum - 2 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                            <i data-lucide="arrow-right-left" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-slate-900">Transfer request approved</p>
+                                            <p class="text-xs text-slate-600">Client ABC Corp moved to Kashmir Fuels - 4 hours ago</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                                            <i data-lucide="store" class="w-4 h-4 text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-slate-900">New dealer registered</p>
+                                            <p class="text-xs text-slate-600">Valley Petroleum Services - Yesterday</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Dealers Section -->
+                    <div id="admin-dealers" class="dashboard-section hidden p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h1 class="text-2xl font-bold text-slate-900 mb-2">Dealer Management</h1>
+                                <p class="text-slate-600">Manage registered petroleum dealers</p>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>
+                                Add Dealer
+                            </button>
+                        </div>
+                        
+                        <!-- Dealers Table -->
+                        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div class="p-4 border-b border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-semibold text-slate-900">All Dealers</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="text" placeholder="Search dealers..." class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                                        <select class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                                            <option>All Status</option>
+                                            <option>Active</option>
+                                            <option>Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full" data-mock="true">
+                                    <thead class="bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Dealer</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Location</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Employees</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Clients</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div>
+                                                    <div class="text-sm font-medium text-slate-900">Hilal Petroleum</div>
+                                                    <div class="text-sm text-slate-500">Hilal Enterprises Pvt Ltd</div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">Srinagar</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 py-1 text-xs font-medium bg-accent text-white rounded-full">Active</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">24</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">156</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-blue-700 mr-3">View</button>
+                                                <button class="text-slate-600 hover:text-slate-700">Edit</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div>
+                                                    <div class="text-sm font-medium text-slate-900">Bharat Fuel Services</div>
+                                                    <div class="text-sm text-slate-500">Bharat Petroleum Dealers</div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">Anantnag</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 py-1 text-xs font-medium bg-accent text-white rounded-full">Active</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">18</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">89</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-blue-700 mr-3">View</button>
+                                                <button class="text-slate-600 hover:text-slate-700">Edit</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Admin Transfers Section -->
+                    <div id="admin-transfers" class="dashboard-section hidden p-6">
+                        <div class="mb-6">
+                            <h1 class="text-2xl font-bold text-slate-900 mb-2">Transfer Requests</h1>
+                            <p class="text-slate-600">Review and approve client transfer requests</p>
+                        </div>
+                        
+                        <!-- Pending Transfers -->
+                        <div class="bg-white rounded-lg shadow-sm">
+                            <div class="p-6 border-b border-slate-200">
+                                <h3 class="text-lg font-semibold text-slate-900">Pending Approvals</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="space-y-4" data-mock="true">
+                                    <div class="border border-slate-200 rounded-lg p-4">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <div>
+                                                <h4 class="font-semibold text-slate-900">ABC Trading Corp</h4>
+                                                <p class="text-sm text-slate-600">PAN: ABCTY1234D</p>
+                                            </div>
+                                            <span class="px-3 py-1 text-xs font-medium bg-secondary text-white rounded-full">Pending</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-700">From:</p>
+                                                <p class="text-sm text-slate-600">Bharat Fuel Services, Anantnag</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-700">To:</p>
+                                                <p class="text-sm text-slate-600">Hilal Petroleum, Srinagar</p>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <p class="text-sm font-medium text-slate-700">Reason:</p>
+                                            <p class="text-sm text-slate-600">Closer proximity to business operations</p>
+                                        </div>
+                                        <div class="flex space-x-3">
+                                            <button class="bg-accent text-white px-4 py-2 rounded-lg hover:bg-emerald-600 transition-colors text-sm">
+                                                <i data-lucide="check" class="w-4 h-4 inline mr-1"></i>
+                                                Approve
+                                            </button>
+                                            <button class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors text-sm">
+                                                <i data-lucide="x" class="w-4 h-4 inline mr-1"></i>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEALER DASHBOARD -->
+        <div id="dealer-dashboard" class="page-content hidden">
+            <div class="flex min-h-screen bg-slate-50">
+                <!-- Sidebar -->
+                <div class="w-64 bg-white shadow-sm border-r border-slate-200">
+                    <div class="p-6 border-b border-slate-200">
+                        <h2 class="font-semibold text-lg text-slate-900">Dealer Portal</h2>
+                        <p class="text-sm text-slate-600" data-mock="true">Hilal Petroleum, Srinagar</p>
+                    </div>
+                    <nav class="p-4">
+                        <ul class="space-y-2">
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium rounded-lg bg-primary text-white" data-section="dealer-overview">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i>Overview</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="dealer-employees">
+                                <i data-lucide="users" class="w-4 h-4 mr-3"></i>Employees</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="dealer-clients">
+                                <i data-lucide="building" class="w-4 h-4 mr-3"></i>Clients</a></li>
+                            <li><a href="#" class="nav-link flex items-center px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg" data-section="dealer-search">
+                                <i data-lucide="search" class="w-4 h-4 mr-3"></i>Search</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="flex-1 overflow-auto">
+                    <!-- Dealer Overview -->
+                    <div id="dealer-overview" class="dashboard-section p-6">
+                        <div class="mb-6">
+                            <h1 class="text-2xl font-bold text-slate-900 mb-2">Dashboard Overview</h1>
+                            <p class="text-slate-600">Manage your dealership operations</p>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Active Employees</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">24</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Active Clients</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">156</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                        <i data-lucide="building" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Recent Joiners</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">3</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                                        <i data-lucide="user-plus" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm font-medium text-slate-600">Recent Separations</p>
+                                        <p class="text-2xl font-bold text-slate-900" data-mock="true">1</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-neutral rounded-lg flex items-center justify-center">
+                                        <i data-lucide="user-minus" class="w-6 h-6 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-lg shadow-sm">
+                                <div class="p-6 border-b border-slate-200">
+                                    <h3 class="text-lg font-semibold text-slate-900">Recent Employee Actions</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="space-y-4" data-mock="true">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                                <i data-lucide="user-plus" class="w-4 h-4 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-900">Mohammad Ali Khan</p>
+                                                <p class="text-xs text-slate-600">Joined 2 days ago</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                                <i data-lucide="user-plus" class="w-4 h-4 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-900">Rahul Sharma</p>
+                                                <p class="text-xs text-slate-600">Joined 1 week ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-sm">
+                                <div class="p-6 border-b border-slate-200">
+                                    <h3 class="text-lg font-semibold text-slate-900">Recent Client Actions</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="space-y-4" data-mock="true">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                                                <i data-lucide="building" class="w-4 h-4 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-900">New Client Onboarded</p>
+                                                <p class="text-xs text-slate-600">XYZ Logistics - Yesterday</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-neutral rounded-full flex items-center justify-center">
+                                                <i data-lucide="truck" class="w-4 h-4 text-white"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-slate-900">Vehicle Added</p>
+                                                <p class="text-xs text-slate-600">JK01AB1234 - 3 days ago</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dealer Employees Section -->
+                    <div id="dealer-employees" class="dashboard-section hidden p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h1 class="text-2xl font-bold text-slate-900 mb-2">Employee Management</h1>
+                                <p class="text-slate-600">Manage your dealership employees</p>
+                            </div>
+                            <button id="add-employee-btn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>
+                                Add Employee
+                            </button>
+                        </div>
+                        
+                        <!-- Search Employees -->
+                        <div class="bg-white rounded-lg shadow-sm mb-6">
+                            <div class="p-6 border-b border-slate-200">
+                                <h3 class="text-lg font-semibold text-slate-900">Search Employees</h3>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <input type="text" placeholder="Aadhaar Number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <input type="text" placeholder="Name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                    <input type="text" placeholder="Mobile Number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                </div>
+                                <button class="mt-4 bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i data-lucide="search" class="w-4 h-4 inline mr-2"></i>
+                                    Search Employee
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Employees List -->
+                        <div class="bg-white rounded-lg shadow-sm">
+                            <div class="p-6 border-b border-slate-200">
+                                <h3 class="text-lg font-semibold text-slate-900">Current Employees</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full" data-mock="true">
+                                    <thead class="bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Employee</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Aadhaar</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Mobile</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Joining Date</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-slate-900">Mohammad Ali Khan</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">****-****-1234</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">+91 98765 43210</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">Jan 15, 2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 py-1 text-xs font-medium bg-accent text-white rounded-full">Active</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-blue-700 mr-3">View</button>
+                                                <button class="text-red-600 hover:text-red-700">End Employment</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dealer Clients Section -->
+                    <div id="dealer-clients" class="dashboard-section hidden p-6">
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <h1 class="text-2xl font-bold text-slate-900 mb-2">Client Management</h1>
+                                <p class="text-slate-600">Manage your dealership clients</p>
+                            </div>
+                            <button id="add-client-btn" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>
+                                Add Client
+                            </button>
+                        </div>
+                        
+                        <!-- Clients Table -->
+                        <div class="bg-white rounded-lg shadow-sm">
+                            <div class="p-6 border-b border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold text-slate-900">Active Clients</h3>
+                                    <input type="text" placeholder="Search clients..." class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full" data-mock="true">
+                                    <thead class="bg-slate-50">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Client</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Type</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Identifier</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Vehicles</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Onboarded</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-slate-200">
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-slate-900">ABC Trading Corp</div>
+                                                <div class="text-sm text-slate-500">Contact: Rajesh Kumar</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 py-1 text-xs font-medium bg-primary text-white rounded-full">Private</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">ABCTY1234D</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">3</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">Dec 10, 2023</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-blue-700 mr-3">View</button>
+                                                <button class="text-slate-600 hover:text-slate-700">Edit</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="text-sm font-medium text-slate-900">PWD Kashmir - Unit 04</div>
+                                                <div class="text-sm text-slate-500">Govt. Department</div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 py-1 text-xs font-medium bg-secondary text-white rounded-full">Government</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">PWD-04-2023</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">12</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-900">Nov 25, 2023</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <button class="text-primary hover:text-blue-700 mr-3">View</button>
+                                                <button class="text-slate-600 hover:text-slate-700">Edit</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- Add Employee Modal -->
+    <div id="add-employee-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full m-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-slate-200">
+                <h3 class="text-xl font-semibold text-slate-900">Add New Employee</h3>
+                <p class="text-sm text-slate-600">Add a new employee to your dealership</p>
+            </div>
+            <div class="p-6">
+                <!-- Employee Consent -->
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                    <div class="flex items-start">
+                        <input type="checkbox" id="employee-consent" class="mt-1 mr-3">
+                        <div>
+                            <p class="text-sm font-medium text-amber-800">Employee Consent Required</p>
+                            <p class="text-xs text-amber-700 mt-1">I confirm that the employee has provided consent for their information to be recorded in the union registry system.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Aadhaar Number *</label>
+                            <input type="text" placeholder="Enter 12-digit Aadhaar" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Full Name *</label>
+                            <input type="text" placeholder="Enter full name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Mobile Number</label>
+                            <input type="tel" placeholder="Enter mobile number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                            <input type="email" placeholder="Enter email address" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Date of Birth</label>
+                            <input type="date" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Date of Joining *</label>
+                            <input type="date" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Address</label>
+                        <textarea placeholder="Enter complete address" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="p-6 border-t border-slate-200 flex justify-end space-x-3">
+                <button class="modal-close px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
+                <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Add Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Client Modal -->
+    <div id="add-client-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-3xl w-full m-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-slate-200">
+                <h3 class="text-xl font-semibold text-slate-900">Add New Client</h3>
+                <p class="text-sm text-slate-600">Add a new client to your dealership</p>
+            </div>
+            <div class="p-6">
+                <!-- Client Type Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-slate-700 mb-3">Client Type *</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button class="client-type-btn border-2 border-primary bg-primary text-white p-4 rounded-lg text-left transition-colors" data-type="private">
+                            <div class="flex items-center">
+                                <i data-lucide="building" class="w-6 h-6 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold">Private Client</h4>
+                                    <p class="text-sm opacity-90">Individual or private company</p>
+                                </div>
+                            </div>
+                        </button>
+                        <button class="client-type-btn border-2 border-slate-300 text-slate-700 p-4 rounded-lg text-left hover:border-slate-400 transition-colors" data-type="government">
+                            <div class="flex items-center">
+                                <i data-lucide="landmark" class="w-6 h-6 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold">Government Client</h4>
+                                    <p class="text-sm opacity-70">Government department or agency</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Private Client Form -->
+                <div id="private-client-form" class="client-form">
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">PAN Number *</label>
+                                <input type="text" placeholder="ABCTY1234D" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Client Name *</label>
+                                <input type="text" placeholder="Client/Company name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Mobile Number</label>
+                                <input type="tel" placeholder="Contact mobile" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                                <input type="email" placeholder="Contact email" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">GSTIN</label>
+                                <input type="text" placeholder="GST identification number" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Address</label>
+                            <textarea placeholder="Complete address" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Vehicle Registration Numbers *</label>
+                            <textarea placeholder="Enter vehicle registration numbers (one per line)" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                            <p class="text-xs text-slate-500 mt-1">At least one vehicle is required for private clients</p>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Government Client Form -->
+                <div id="government-client-form" class="client-form hidden">
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Organization Name *</label>
+                                <input type="text" placeholder="Department/Agency name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Office Code *</label>
+                                <input type="text" placeholder="Unit/Office code" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Official Email/Letter No *</label>
+                                <input type="text" placeholder="Official communication reference" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Contact Person</label>
+                                <input type="text" placeholder="Point of contact name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Mobile Number</label>
+                                <input type="tel" placeholder="Contact mobile" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                                <input type="email" placeholder="Official email" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Address</label>
+                            <textarea placeholder="Official address" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Vehicle Registration Numbers</label>
+                            <textarea placeholder="Enter vehicle registration numbers (one per line)" rows="3" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-200 flex justify-end space-x-3">
+                <button class="modal-close px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Cancel</button>
+                <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">Add Client</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Active Elsewhere Modal -->
+    <div id="client-active-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full m-4">
+            <div class="p-6 border-b border-slate-200">
+                <h3 class="text-xl font-semibold text-red-600">Client Already Active</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-700 mb-4">This client is already active with another dealer.</p>
+                <div class="bg-slate-50 rounded-lg p-4 mb-4">
+                    <p class="text-sm font-medium text-slate-700">Current Dealer:</p>
+                    <p class="text-slate-900" data-mock="true">Bharat Fuel Services, Anantnag</p>
+                    <p class="text-sm text-slate-600 mt-1">Active since: Dec 10, 2023</p>
+                </div>
+                <p class="text-sm text-slate-600">You can request a transfer to bring this client to your dealership.</p>
+            </div>
+            <div class="p-6 border-t border-slate-200 flex justify-end space-x-3">
+                <button class="modal-close px-4 py-2 text-slate-600 hover:text-slate-800 transition-colors">Close</button>
+                <button class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-amber-600 transition-colors">Request Transfer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Role management
+        let currentRole = localStorage.getItem('role');
+        
+        function updateRoleDisplay() {
+            const roleDisplay = document.getElementById('role-display');
+            const currentRoleSpan = document.getElementById('current-role');
+            const chooseRoleBtn = document.getElementById('choose-role-btn');
+            const dashboardBtn = document.getElementById('dashboard-btn');
+            
+            if (currentRole) {
+                roleDisplay.classList.remove('hidden');
+                currentRoleSpan.textContent = currentRole;
+                chooseRoleBtn.classList.add('hidden');
+                dashboardBtn.classList.remove('hidden');
+                dashboardBtn.textContent = currentRole === 'ADMIN' ? 'Admin Dashboard' : 'Dealer Dashboard';
+            } else {
+                roleDisplay.classList.add('hidden');
+                chooseRoleBtn.classList.remove('hidden');
+                dashboardBtn.classList.add('hidden');
+            }
+        }
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+        
+        function showDashboardSection(sectionId, dashboardType) {
+            // Update nav links
+            document.querySelectorAll(`#${dashboardType}-dashboard .nav-link`).forEach(link => {
+                link.classList.remove('bg-primary', 'text-white');
+                link.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            
+            // Hide all sections
+            document.querySelectorAll(`#${dashboardType}-dashboard .dashboard-section`).forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update active nav link
+            const activeLink = document.querySelector(`[data-section="${sectionId}"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                activeLink.classList.add('bg-primary', 'text-white');
+            }
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            updateRoleDisplay();
+            
+            // Role selection
+            document.querySelectorAll('.role-selector').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const role = this.getAttribute('data-role');
+                    localStorage.setItem('role', role);
+                    currentRole = role;
+                    updateRoleDisplay();
+                    
+                    // Navigate to appropriate dashboard
+                    if (role === 'ADMIN') {
+                        showPage('admin-dashboard');
+                        showDashboardSection('admin-overview', 'admin');
+                    } else {
+                        showPage('dealer-dashboard');
+                        showDashboardSection('dealer-overview', 'dealer');
+                    }
+                });
+            });
+            
+            // Choose role button
+            document.getElementById('choose-role-btn').addEventListener('click', () => {
+                showPage('role-page');
+            });
+            
+            // Dashboard button
+            document.getElementById('dashboard-btn').addEventListener('click', () => {
+                if (currentRole === 'ADMIN') {
+                    showPage('admin-dashboard');
+                    showDashboardSection('admin-overview', 'admin');
+                } else {
+                    showPage('dealer-dashboard');
+                    showDashboardSection('dealer-overview', 'dealer');
+                }
+            });
+            
+            // Switch role
+            document.getElementById('switch-role').addEventListener('click', () => {
+                localStorage.removeItem('role');
+                currentRole = null;
+                updateRoleDisplay();
+                showPage('role-page');
+            });
+            
+            // Back to home
+            document.getElementById('back-to-home').addEventListener('click', () => {
+                showPage('home-page');
+            });
+            
+            // Dashboard navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    const dashboardType = sectionId.startsWith('admin') ? 'admin' : 'dealer';
+                    showDashboardSection(sectionId, dashboardType);
+                });
+            });
+            
+            // Search tabs
+            document.querySelectorAll('.search-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabType = this.getAttribute('data-tab');
+                    
+                    // Update tab styles
+                    document.querySelectorAll('.search-tab').forEach(t => {
+                        t.classList.remove('border-primary', 'text-primary');
+                        t.classList.add('text-slate-600');
+                    });
+                    this.classList.add('border-primary', 'text-primary');
+                    this.classList.remove('text-slate-600');
+                    
+                    // Show/hide content
+                    document.querySelectorAll('.search-content').forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(`${tabType}-search`).classList.remove('hidden');
+                });
+            });
+            
+            // Modal handlers
+            document.getElementById('add-employee-btn')?.addEventListener('click', () => {
+                document.getElementById('add-employee-modal').classList.remove('hidden');
+            });
+            
+            document.getElementById('add-client-btn')?.addEventListener('click', () => {
+                document.getElementById('add-client-modal').classList.remove('hidden');
+            });
+            
+            // Client type selection
+            document.querySelectorAll('.client-type-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.getAttribute('data-type');
+                    
+                    // Update button styles
+                    document.querySelectorAll('.client-type-btn').forEach(b => {
+                        b.classList.remove('border-primary', 'bg-primary', 'text-white');
+                        b.classList.add('border-slate-300', 'text-slate-700');
+                    });
+                    this.classList.remove('border-slate-300', 'text-slate-700');
+                    this.classList.add('border-primary', 'bg-primary', 'text-white');
+                    
+                    // Show/hide forms
+                    document.querySelectorAll('.client-form').forEach(form => {
+                        form.classList.add('hidden');
+                    });
+                    document.getElementById(`${type}-client-form`).classList.remove('hidden');
+                });
+            });
+            
+            // Close modals
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('[id$="-modal"]').classList.add('hidden');
+                });
+            });
+            
+            // Close modals on backdrop click
+            document.querySelectorAll('[id$="-modal"]').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Canvas Oil Animation
+        (function() {
+            const canvas = document.getElementById('oil-canvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            let animationId;
+            
+            // Resize canvas
+            function resizeCanvas() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            
+            // Metaball blobs
+            const blobs = [];
+            for (let i = 0; i < 8; i++) {
+                blobs.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: 50 + Math.random() * 100,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Update and draw blobs
+                blobs.forEach((blob, index) => {
+                    blob.x += blob.vx;
+                    blob.y += blob.vy;
+                    blob.phase += 0.02;
+                    
+                    // Bounce off edges
+                    if (blob.x < 0 || blob.x > canvas.width) blob.vx *= -1;
+                    if (blob.y < 0 || blob.y > canvas.height) blob.vy *= -1;
+                    
+                    // Add sine wave motion
+                    const sineOffset = Math.sin(blob.phase) * 20;
+                    
+                    // Draw blob with gradient
+                    const gradient = ctx.createRadialGradient(
+                        blob.x + sineOffset, blob.y + sineOffset, 0,
+                        blob.x + sineOffset, blob.y + sineOffset, blob.radius
+                    );
+                    gradient.addColorStop(0, 'rgba(245, 158, 11, 0.8)');
+                    gradient.addColorStop(1, 'rgba(245, 158, 11, 0.1)');
+                    
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(blob.x + sineOffset, blob.y + sineOffset, blob.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                
+                animationId = requestAnimationFrame(animate);
+            }
+            
+            // Initialize
+            resizeCanvas();
+            animate();
+            
+            window.addEventListener('resize', resizeCanvas);
+        })();
+        
+        // Animated counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.count-up');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            counter.textContent = Math.floor(current);
+                        }, 40);
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+        
+        // Initialize counters
+        document.addEventListener('DOMContentLoaded', animateCounters);
+        
+        // TODO: Implement API calls for:
+        // - Employee search and management
+        // - Client search and management  
+        // - Transfer requests
+        // - Real-time metrics
+        // - Audit logging
+        // - Form validation with Zod
+        // - Database operations with Prisma
+        
+        // TODO: Add error handling and loading states
+        // TODO: Implement actual business logic
+        // TODO: Add proper form validation
+        // TODO: Connect to backend APIs
+    </script>
+</body>
+</html>

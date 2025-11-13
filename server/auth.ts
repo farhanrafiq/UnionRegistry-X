@@ -15,16 +15,10 @@ export async function initializeAdmin() {
     
     if (!existingAdmin) {
       const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 10);
-      const secret = speakeasy.generateSecret({
-        name: `Union Registry Admin`,
-        length: 32,
-      });
 
       await db.insert(adminAuth).values({
         username: ADMIN_USERNAME,
         passwordHash,
-        totpSecret: secret.base32,
-        totpEnabled: false,
       });
       
       console.log("Admin account initialized successfully");
@@ -37,8 +31,6 @@ export async function initializeAdmin() {
 // Verify admin password
 export async function verifyAdminPassword(password: string): Promise<{
   success: boolean;
-  totpEnabled?: boolean;
-  qrCode?: string;
 }> {
   try {
     const [admin] = await db.select().from(adminAuth).where(eq(adminAuth.username, ADMIN_USERNAME));
@@ -53,20 +45,13 @@ export async function verifyAdminPassword(password: string): Promise<{
       return { success: false };
     }
 
-    // If 2FA is not enabled, generate QR code for first-time setup
-    if (!admin.totpEnabled && admin.totpSecret) {
-      const otpauthUrl = speakeasy.otpauthURL({
-        secret: admin.totpSecret,
-        label: `Union Registry Admin`,
-        issuer: "Union Registry",
-        encoding: "base32",
-      });
+    // Update last login
+    await db
+      .update(adminAuth)
+      .set({ lastLogin: new Date() })
+      .where(eq(adminAuth.username, ADMIN_USERNAME));
 
-      const qrCode = await QRCode.toDataURL(otpauthUrl);
-      return { success: true, totpEnabled: false, qrCode };
-    }
-
-    return { success: true, totpEnabled: admin.totpEnabled };
+    return { success: true };
   } catch (error) {
     console.error("Password verification error:", error);
     return { success: false };
@@ -134,10 +119,6 @@ export async function createDealerProfile(
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const secret = speakeasy.generateSecret({
-      name: `Union Registry - ${username}`,
-      length: 32,
-    });
 
     await db.insert(dealerProfiles).values({
       dealerId,
@@ -145,22 +126,10 @@ export async function createDealerProfile(
       passwordHash,
       email,
       mobile,
-      totpSecret: secret.base32,
-      totpEnabled: false,
       temporaryPassword: true,
     });
-
-    // Generate QR code for 2FA setup
-    const otpauthUrl = speakeasy.otpauthURL({
-      secret: secret.base32,
-      label: username,
-      issuer: "Union Registry",
-      encoding: "base32",
-    });
-
-    const qrCode = await QRCode.toDataURL(otpauthUrl);
     
-    return { success: true, qrCode };
+    return { success: true };
   } catch (error) {
     console.error("Failed to create dealer profile:", error);
     return { success: false, error: "Failed to create profile" };
@@ -174,8 +143,6 @@ export async function verifyDealerLogin(
 ): Promise<{ 
   success: boolean; 
   dealerId?: string;
-  totpEnabled?: boolean;
-  qrCode?: string;
   temporaryPassword?: boolean;
 }> {
   try {
@@ -191,29 +158,15 @@ export async function verifyDealerLogin(
       return { success: false };
     }
 
-    // If 2FA is not enabled, return QR code for setup
-    if (!profile.totpEnabled && profile.totpSecret) {
-      const otpauthUrl = speakeasy.otpauthURL({
-        secret: profile.totpSecret,
-        label: username,
-        issuer: "Union Registry",
-        encoding: "base32",
-      });
-
-      const qrCode = await QRCode.toDataURL(otpauthUrl);
-      return { 
-        success: true, 
-        dealerId: profile.dealerId, 
-        totpEnabled: false, 
-        qrCode,
-        temporaryPassword: profile.temporaryPassword 
-      };
-    }
+    // Update last login
+    await db
+      .update(dealerProfiles)
+      .set({ lastLogin: new Date() })
+      .where(eq(dealerProfiles.username, username));
 
     return { 
       success: true, 
-      dealerId: profile.dealerId, 
-      totpEnabled: profile.totpEnabled,
+      dealerId: profile.dealerId,
       temporaryPassword: profile.temporaryPassword 
     };
   } catch (error) {

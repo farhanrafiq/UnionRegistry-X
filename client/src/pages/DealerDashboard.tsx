@@ -20,7 +20,6 @@ import { Badge } from "@/components/ui/badge";
 import EmployeeManagement from "@/components/EmployeeManagement";
 import ClientManagement from "@/components/ClientManagement";
 import DealerLogin from "../components/DealerLogin";
-import ComplianceTracker from "../components/ComplianceTracker";
 import GlobalEmployeeSearch from "@/components/GlobalEmployeeSearch";
 import GlobalClientSearch from "@/components/GlobalClientSearch";
 
@@ -29,7 +28,6 @@ const sidebarItems = [
   { id: "employees", label: "Employees", icon: Users },
   { id: "clients", label: "Clients", icon: Building },
   { id: "search", label: "Search", icon: Search },
-  { id: "compliance", label: "Compliance", icon: Shield },
 ];
 
 export default function DealerDashboard() {
@@ -204,24 +202,6 @@ export default function DealerDashboard() {
                 </CardContent>
               </Card>
 
-              <Card>
-                <CardContent className="p-4 lg:p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs lg:text-sm font-medium text-slate-600 truncate">Compliance</p>
-                      <p className="text-xl lg:text-2xl font-bold text-slate-900">95%</p>
-                    </div>
-                    <div className="w-10 h-10 lg:w-12 lg:h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0 ml-2">
-                      <Shield className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
-                    </div>
-                  </div>
-                  <div className="mt-3 lg:mt-4">
-                    <Badge variant="secondary" className="text-green-600 bg-green-50 text-xs">
-                      Excellent
-                    </Badge>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
 
             {/* Quick Actions */}
@@ -254,14 +234,6 @@ export default function DealerDashboard() {
                   >
                     <Search className="w-6 h-6" />
                     <span className="text-sm">Search</span>
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="h-auto p-4 flex flex-col items-center gap-2"
-                    onClick={() => setActiveSection("compliance")}
-                  >
-                    <Shield className="w-6 h-6" />
-                    <span className="text-sm">Compliance</span>
                   </Button>
                 </div>
               </CardContent>
@@ -311,17 +283,6 @@ export default function DealerDashboard() {
                 <GlobalClientSearch />
               </div>
             </div>
-          </motion.div>
-        )}
-
-        {activeSection === "compliance" && (
-          <motion.div 
-            className="p-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <ComplianceTracker dealerId={dealerId} isAdmin={false} />
           </motion.div>
         )}
       </div>

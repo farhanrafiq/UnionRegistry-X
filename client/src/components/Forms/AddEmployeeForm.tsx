@@ -48,6 +48,10 @@ interface AddEmployeeFormProps {
 export default function AddEmployeeForm({ open, onClose, dealerId }: AddEmployeeFormProps) {
   const [conflictError, setConflictError] = useState<{
     dealerName: string;
+    legalName?: string;
+    location?: string;
+    contactEmail?: string;
+    contactMobile?: string;
     since: string;
   } | null>(null);
   const [searchData, setSearchData] = useState({
@@ -107,8 +111,12 @@ export default function AddEmployeeForm({ open, onClose, dealerId }: AddEmployee
         try {
           const errorData = JSON.parse(error.message.split(": ")[1]);
           setConflictError({
-            dealerName: errorData.dealerName,
-            since: errorData.since,
+            dealerName: errorData.currentEmployer?.name || errorData.dealerName,
+            location: errorData.currentEmployer?.location,
+            legalName: errorData.currentEmployer?.legalName,
+            contactEmail: errorData.currentEmployer?.contactEmail,
+            contactMobile: errorData.currentEmployer?.contactMobile,
+            since: errorData.currentEmployer?.employedSince || errorData.since,
           });
         } catch {
           toast({
@@ -120,7 +128,7 @@ export default function AddEmployeeForm({ open, onClose, dealerId }: AddEmployee
       } else {
         toast({
           title: "Error",
-          description: "Failed to add employee",
+          description: error.message || "Failed to add employee",
           variant: "destructive",
         });
       }
@@ -154,9 +162,23 @@ export default function AddEmployeeForm({ open, onClose, dealerId }: AddEmployee
             <Alert variant="destructive">
               <AlertTriangle className="h-4 w-4" />
               <AlertDescription>
-                This employee is already active with <strong>{conflictError.dealerName}</strong> since{" "}
-                {new Date(conflictError.since).toLocaleDateString()}. 
-                Please contact the admin for transfer procedures.
+                <div className="space-y-2">
+                  <p className="font-semibold">Employee Already Employed</p>
+                  <p>This employee is currently active with:</p>
+                  <div className="ml-4 space-y-1 text-sm">
+                    <p><strong>Dealer:</strong> {conflictError.dealerName}</p>
+                    {conflictError.legalName && <p><strong>Legal Name:</strong> {conflictError.legalName}</p>}
+                    {conflictError.location && <p><strong>Location:</strong> {conflictError.location}</p>}
+                    <p><strong>Employed Since:</strong> {new Date(conflictError.since).toLocaleDateString()}</p>
+                    {conflictError.contactEmail && conflictError.contactEmail !== "Not available" && (
+                      <p><strong>Contact Email:</strong> {conflictError.contactEmail}</p>
+                    )}
+                    {conflictError.contactMobile && conflictError.contactMobile !== "Not available" && (
+                      <p><strong>Contact Mobile:</strong> {conflictError.contactMobile}</p>
+                    )}
+                  </div>
+                  <p className="mt-2 text-xs">Please contact the current employer directly to arrange transfer, or contact admin for assistance.</p>
+                </div>
               </AlertDescription>
             </Alert>
           </motion.div>

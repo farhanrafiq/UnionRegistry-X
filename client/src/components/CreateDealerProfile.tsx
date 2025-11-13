@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { motion } from "framer-motion";
-import { User, Lock, Mail, Phone, Shield, Copy } from "lucide-react";
+import { User, Lock, Mail, Phone, Copy } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -35,7 +34,6 @@ export default function CreateDealerProfile({
     email: "",
     mobile: "",
   });
-  const [qrCode, setQrCode] = useState<string | null>(null);
   const [generatedPassword, setGeneratedPassword] = useState("");
   const { toast } = useToast();
 
@@ -64,13 +62,11 @@ export default function CreateDealerProfile({
       return response.json();
     },
     onSuccess: (data: any) => {
-      if (data.qrCode) {
-        setQrCode(data.qrCode);
-      }
       toast({
         title: "Success",
         description: "Dealer profile created successfully",
       });
+      handleClose();
     },
     onError: (error: Error) => {
       toast({
@@ -131,7 +127,6 @@ export default function CreateDealerProfile({
       email: "",
       mobile: "",
     });
-    setQrCode(null);
     setGeneratedPassword("");
     onClose();
   };
@@ -146,8 +141,7 @@ export default function CreateDealerProfile({
           </DialogDescription>
         </DialogHeader>
 
-        {!qrCode ? (
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="username">Username</Label>
@@ -182,15 +176,19 @@ export default function CreateDealerProfile({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="mobile">Mobile Number</Label>
+              <Label htmlFor="mobile">Mobile Number (10 digits)</Label>
               <div className="relative">
                 <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <Input
                   id="mobile"
                   value={formData.mobile}
-                  onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                    setFormData({ ...formData, mobile: value });
+                  }}
                   className="pl-10"
-                  placeholder="+91 XXXXXXXXXX"
+                  placeholder="9876543210"
+                  maxLength={10}
                   required
                 />
               </div>
@@ -270,64 +268,6 @@ export default function CreateDealerProfile({
               </Button>
             </div>
           </form>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
-          >
-            <Alert className="bg-green-50 border-green-200">
-              <Shield className="h-4 w-4 text-green-600" />
-              <AlertDescription>
-                Profile created successfully! Share the QR code below with the dealer to set up 2FA.
-              </AlertDescription>
-            </Alert>
-
-            <div className="bg-white p-4 rounded-lg border">
-              <img src={qrCode} alt="2FA QR Code" className="w-64 h-64 mx-auto" />
-            </div>
-
-            <div className="bg-slate-50 p-4 rounded-lg">
-              <h4 className="font-semibold mb-2">Login Credentials</h4>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Username:</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono">{formData.username}</span>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => copyToClipboard(formData.username)}
-                    >
-                      <Copy className="w-3 h-3" />
-                    </Button>
-                  </div>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-600">Password:</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono">••••••••</span>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => copyToClipboard(formData.password)}
-                    >
-                      <Copy className="w-3 h-3" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end">
-              <Button onClick={handleClose}>
-                Done
-              </Button>
-            </div>
-          </motion.div>
-        )}
       </DialogContent>
     </Dialog>
   );
